@@ -1,0 +1,37 @@
+Support Market:
+
+event driven system: rabbitMQ
+
+# platform [binance]:
+    --> account
+        - balance
+        - positions
+
+    --> "Market data"
+        Market data (real-time and historical) from multiple sources (webhook) and store in database for analysis and trade suggestions.
+
+    --> "Analysis service" 
+        ---> input data:
+            ---> trade signals
+            ---> market news
+            ---> price alerts (third party)
+            ---> market data from multiple sources
+
+        ---> intra-day trade suggestions
+            --> future/option etc.
+        ---> long term trade suggestions
+            ---> trade signals
+
+    ---> "Trade Service": get trade signals from analysis service:
+        ---> usually signals will have {risk factor, entry price, exit price, stop loss, take profit, time frame, suggested investment range, etc.}
+        ---> it will have a stop loss and take profit level for each trade signal.
+        ---> each intraday/short-term trade will have a monitor task for that trade, it will monitor the profit/loss in almost realtime. and will close the trade if it hits stop loss or take profit level.
+
+    ---> feedback loop to Analysis service for improving trade signals based on performance:
+            --> profit:
+            --> loss:
+    
+    ---> Notification Service: send notifications to users about trade signals, market news, price alerts, and trade performance.
+
+    ---> "User Interface": provide a user-friendly interface for users to view market data, trade signals, and trade performance.
+            --> user will also have a option to manually start/stop the trade monitoring task for each trade signal.
